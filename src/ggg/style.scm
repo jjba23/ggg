@@ -61,7 +61,7 @@
     (square . "sharp, square corners")
     (shadow . "a subtle shadow just under the content, in the same box as every other style")
     (plastic . "a glossy highlight and a bright inner bevel")
-    (frosted-glass . "a translucent frost sheen behind a light hairline border")
+    (frosted-glass . "a translucent frost sheen behind a crisp hairline rim")
     (material . "a Material-style sheen with a soft elevation shade")
     (frutiger . "glossy Frutiger Aero glass with a sky tint and a bright reflection")
     (neon . "a dark plate with crisp glowing outlines and bright text")
@@ -407,7 +407,7 @@ darkens, with a bright inner bevel and a soft text shadow."
 
 (define (frosted-glass-skin ctx)
   "A frosted glass badge: a translucent white frost and a soft reflection
-behind a light hairline border."
+behind a crisp hairline border."
   (let ((clip (ctx-id ctx "clip"))
         (frost (ctx-id ctx "frost"))
         (shine (ctx-id ctx "shine"))
@@ -416,11 +416,11 @@ behind a light hairline border."
         (radius (ctx-value ctx 'radius)))
     `((defs . (,(clip-rect clip width height radius)
                ,(linear-gradient frost
-                                 '(("0%" "#ffffff" 0.20)
-                                   ("55%" "#ffffff" 0.07)
+                                 '(("0%" "#ffffff" 0.22)
+                                   ("55%" "#ffffff" 0.08)
                                    ("100%" "#ffffff" 0.03)))
                ,(radial-gradient shine
-                                 '(("0%" "#ffffff" 0.35)
+                                 '(("0%" "#ffffff" 0.55)
                                    ("100%" "#ffffff" 0))
                                  #:cx "30%" #:cy "18%" #:r "75%")))
       (overlays . ((g (@ (clip-path ,(format #f "url(#~a)" clip)))
@@ -437,8 +437,8 @@ behind a light hairline border."
                           (ry ,(rounded (max 0 (- radius 0.5))))
                           (fill "none")
                           (stroke "#ffffff")
-                          (stroke-opacity 0.45)
-                          (stroke-width 1)) ""))))))
+                          (stroke-opacity 0.9)
+                          (stroke-width 1.2)) ""))))))
 
 (define (frutiger-skin ctx)
   "A Frutiger Aero badge: a sky-tinted gloss, a hard specular highlight and a

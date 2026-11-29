@@ -457,7 +457,7 @@ MK-GLYPH returns a list holding the svg element."
     (let ((xml (render-style 'frosted-glass)))
       (and (string-contains xml "url(#ggg-scheme-guile-test-frost)")
            (string-contains xml "<ellipse")
-           (string-contains xml "stroke-opacity=\"0.45\""))))
+           (string-contains xml "stroke-opacity=\"0.9\""))))
 
   (test-assert "material adds a sheen and an inner elevation shade"
     (let ((xml (render-style 'material)))
@@ -700,7 +700,7 @@ MK-GLYPH returns a list holding the svg element."
                "lang-python" "build-cmake" "test-jest"
                "db-postgresql" "ci-buildkite" "docs-markdown")))
 
-    (test-assert "every project badge is a crystal badge with a shadow twin to keep"
+    (test-assert "every project badge is a frosted-glass badge with a shadow twin to keep"
       (let* ((ids (map glyph-id main-glyphs))
              (twins (filter (lambda (id)
                               (string-prefix? "showcase-" id))
@@ -717,15 +717,15 @@ MK-GLYPH returns a list holding the svg element."
              (every (lambda (id)
                       (eq? 'shadow (glyph-style (badge id))))
                     twins)
-             ;; ... and the plain id of that badge is the crystal one.
+             ;; ... and the plain id of that badge is the frosted-glass one.
              (every (lambda (id)
-                      (eq? 'crystal (glyph-style (badge id))))
+                      (eq? 'frosted-glass (glyph-style (badge id))))
                     bases)
              ;; The other way round too, so the two sets have no gap.
              (every (lambda (id)
                       (member (string-append "showcase-" id) ids))
                     (filter (lambda (id)
-                              (and (eq? 'crystal (glyph-style (badge id)))
+                              (and (eq? 'frosted-glass (glyph-style (badge id)))
                                    (not (string-prefix? "crystal-" id))))
                             ids)))))
 

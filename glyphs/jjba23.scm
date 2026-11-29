@@ -30,11 +30,13 @@
 ;; JSON, YAML, Wayland and JUnit badges take the hue of the thing they name.
 ;;
 ;; Every badge is declared once, at the end of this file, and rendered twice:
-;; in crystal glass under its plain id -- the set a project links to -- and in
+;; in frosted glass under its plain id -- the set a project links to -- and in
 ;; the subtle `shadow' finish under a `showcase-' id, which keeps the look the
 ;; set shipped with before the glass. The `Crystal glass, in the other palettes'
 ;; group adds eight badges in the Doom, Dracula, Solarized and Modus palettes,
-;; four of them in the monospace variant.
+;; four of them in the monospace variant. The group after it, `The facts the
+;; projects beside ggg state', adds the versions, layers, recipes and test
+;; counts those checkouts name, in the same frosted glass.
 ;;
 ;; `ggg --list-colors` prints every theme and color; see the README for the
 ;; other palettes.
@@ -894,7 +896,7 @@
 
 ;; ====== Crystal glass, in the other palettes ======
 ;;
-;; The frosted glass that (style . crystal) draws again, this time with accent
+;; The crystal glass that (style . crystal) draws again, this time with accent
 ;; sides from the palettes outside Catppuccin -- Doom, Dracula, Dracula Alucard,
 ;; Solarized, Modus Vivendi and Modus Operandi -- plus the macchiato and frappe
 ;; flavors, and the last four set in a monospace font (style . crystal-mono), so
@@ -976,18 +978,246 @@
     (style . crystal-mono)
     (id . crystal-mono-license-mit)))
 
+;; ====== The facts the projects beside ggg state ======
+;;
+;; The checkouts in this tree wear a second group of badges: the toolchain
+;; versions, the desktop layers, the packaging recipes and the licence, release
+;; and test facts their READMEs state.  They keep the palette of the set above --
+;; a latte `subtext1' label with `base' ink, a mocha accent with the dark
+;; `mocha-base' ink -- and are drawn in the same frosted glass.
+
+(define (fact-badge id label text logo accent)
+  "A two-section badge: LOGO beside LABEL, and TEXT on ACCENT."
+  `((sections ((background . catppuccin-latte-subtext1) (text . ,label)
+               (color . catppuccin-latte-base)
+               (logo . ,logo))
+              ((background . ,accent) (text . ,text)
+               (color . catppuccin-mocha-base)))
+    (style . shadow)
+    (id . ,id)))
+
+(define (fact-single-badge id text logo)
+  "A one-section badge: LOGO and TEXT on the label gray."
+  `((sections ((background . catppuccin-latte-subtext1) (text . ,text)
+               (color . catppuccin-latte-base)
+               (logo . ,logo)))
+    (style . shadow)
+    (id . ,id)))
+
+(define glyph-license-cc-by-4.0
+  (fact-badge 'license-cc-by-4.0 "license" "CC BY 4.0" 'scales
+              'catppuccin-mocha-blue))
+
+(define glyph-license-cc0-1.0
+  (fact-badge 'license-cc0-1.0 "license" "CC0 1.0" 'scales
+              'catppuccin-mocha-blue))
+
+(define glyph-docs-license-cc-by-4.0
+  (fact-badge 'docs-license-cc-by-4.0 "docs license" "CC BY 4.0" 'markdown
+              'catppuccin-mocha-blue))
+
+(define glyph-version-0.3.3
+  (fact-badge 'version-0.3.3 "version" "0.3.3" 'gear
+              'catppuccin-mocha-sapphire))
+
+(define glyph-version-0.4.0
+  (fact-badge 'version-0.4.0 "version" "0.4.0" 'gear
+              'catppuccin-mocha-sapphire))
+
+(define glyph-version-0.6.3
+  (fact-badge 'version-0.6.3 "version" "0.6.3" 'gear
+              'catppuccin-mocha-sapphire))
+
+(define glyph-version-0.8.3
+  (fact-badge 'version-0.8.3 "version" "0.8.3" 'gear
+              'catppuccin-mocha-sapphire))
+
+(define glyph-release-0.23.1
+  (fact-badge 'release-0.23.1 "release" "0.23.1" 'gear
+              'catppuccin-mocha-sapphire))
+
+(define glyph-release-1.40.2
+  (fact-badge 'release-1.40.2 "release" "1.40.2" 'gear
+              'catppuccin-mocha-sapphire))
+
+(define glyph-rust-1.92
+  (fact-badge 'rust-1.92 "Rust" "1.92" 'rust 'catppuccin-mocha-peach))
+
+(define glyph-rust-1.92+
+  (fact-badge 'rust-1.92+ "Rust" "1.92+" 'rust 'catppuccin-mocha-peach))
+
+(define glyph-guile-3.0
+  (fact-badge 'guile-3.0 "Guile" "3.0" 'lambda 'catppuccin-mocha-peach))
+
+(define glyph-guile-3.0+
+  (fact-badge 'guile-3.0+ "Guile" "3.0+" 'lambda 'catppuccin-mocha-peach))
+
+(define glyph-gtk-4.18
+  (fact-badge 'gtk-4.18 "GTK" "4.18" 'gear 'catppuccin-mocha-blue))
+
+(define glyph-gtk-4.18+
+  (fact-badge 'gtk-4.18+ "GTK" "4.18+" 'gear 'catppuccin-mocha-blue))
+
+(define glyph-wayland-layer-shell
+  (fact-badge 'wayland-layer-shell "Wayland" "layer-shell" 'wayland
+              'catppuccin-mocha-mauve))
+
+(define glyph-wayland-wlr-gamma-control
+  (fact-badge 'wayland-wlr-gamma-control "Wayland" "wlr-gamma-control"
+              'wayland 'catppuccin-mocha-mauve))
+
+(define glyph-wayland-ext-session-lock
+  (fact-badge 'wayland-ext-session-lock "Wayland" "ext-session-lock-v1"
+              'wayland 'catppuccin-mocha-mauve))
+
+(define glyph-x11-randr
+  (fact-badge 'x11-randr "X11" "randr" 'xfce 'catppuccin-mocha-maroon))
+
+(define glyph-platform-linux
+  (fact-badge 'platform-linux "platform" "Linux" 'linuxmint
+              'catppuccin-mocha-yellow))
+
+(define glyph-platform-linux-wayland
+  (fact-badge 'platform-linux-wayland "platform" "Linux · Wayland" 'wayland
+              'catppuccin-mocha-mauve))
+
+(define glyph-nix-recipe
+  (fact-badge 'nix-recipe "Nix" "recipe" 'snowflake
+              'catppuccin-mocha-sapphire))
+
+(define glyph-guix-recipe
+  (fact-badge 'guix-recipe "Guix" "recipe" 'guix 'catppuccin-mocha-yellow))
+
+(define glyph-nix-package
+  (fact-badge 'nix-package "Nix" "package" 'snowflake
+              'catppuccin-mocha-sapphire))
+
+(define glyph-guix-package
+  (fact-badge 'guix-package "Guix" "package" 'guix 'catppuccin-mocha-yellow))
+
+(define glyph-nix-default-nix
+  (fact-badge 'nix-default-nix "Nix" "default.nix" 'snowflake
+              'catppuccin-mocha-sapphire))
+
+(define glyph-guix-guix-scm
+  (fact-badge 'guix-guix-scm "Guix" "guix.scm" 'guix
+              'catppuccin-mocha-yellow))
+
+(define glyph-guix-channel
+  (fact-badge 'guix-channel "Guix" "channel" 'guix
+              'catppuccin-mocha-yellow))
+
+(define glyph-packaged-guix-nix
+  (fact-badge 'packaged-guix-nix "packaged for" "Guix | Nix" 'gear
+              'catppuccin-mocha-teal))
+
+(define glyph-output-html-pdf-text
+  (fact-badge 'output-html-pdf-text "output" "HTML · PDF · text" 'html5
+              'catppuccin-mocha-teal))
+
+(define glyph-lsp-server
+  (fact-badge 'lsp-server "LSP" "server" 'terminal-prompt
+              'catppuccin-mocha-green))
+
+(define glyph-rules-95
+  (fact-badge 'rules-95 "rules" "95" 'shield-check
+              'catppuccin-mocha-green))
+
+(define glyph-packages-35
+  (fact-badge 'packages-35 "packages" "35" 'gear 'catppuccin-mocha-blue))
+
+(define glyph-db-mysql
+  (fact-badge 'db-mysql "db" "MySQL" 'mysql 'catppuccin-mocha-blue))
+
+(define glyph-tests-99-passing
+  (fact-badge 'tests-99-passing "tests" "99 passing" 'shield-check
+              'catppuccin-mocha-green))
+
+(define glyph-tests-303-passing
+  (fact-badge 'tests-303-passing "tests" "303 passing" 'shield-check
+              'catppuccin-mocha-green))
+
+(define glyph-wcag-2.1-aa
+  (fact-badge 'wcag-2.1-aa "WCAG 2.1" "AA" 'shield-check
+              'catppuccin-mocha-green))
+
+(define glyph-development-no-backend-needed
+  (fact-badge 'development-no-backend-needed "development"
+              "no backend needed" 'gear 'catppuccin-mocha-pink))
+
+(define glyph-stack-react-vite-tailwind
+  (fact-badge 'stack-react-vite-tailwind "stack"
+              "React 19 · Vite 8 · Tailwind 4" 'react 'catppuccin-mocha-sky))
+
+(define glyph-i18n-eight-languages
+  (fact-badge 'i18n-eight-languages "i18n" "8 languages · GNU gettext"
+              'language 'catppuccin-mocha-red))
+
+(define glyph-prs-welcome
+  (fact-badge 'prs-welcome "PRs" "welcome" 'github 'catppuccin-mocha-green))
+
+(define glyph-vcs-codeberg
+  (fact-single-badge 'vcs-codeberg "Codeberg" 'codeberg))
+
+(define glyph-vcs-github
+  (fact-single-badge 'vcs-github "GitHub" 'github))
+
+(define the-fact-badges
+  (list glyph-license-cc-by-4.0
+        glyph-license-cc0-1.0
+        glyph-docs-license-cc-by-4.0
+        glyph-version-0.3.3
+        glyph-version-0.4.0
+        glyph-version-0.6.3
+        glyph-version-0.8.3
+        glyph-release-0.23.1
+        glyph-release-1.40.2
+        glyph-rust-1.92
+        glyph-rust-1.92+
+        glyph-guile-3.0
+        glyph-guile-3.0+
+        glyph-gtk-4.18
+        glyph-gtk-4.18+
+        glyph-wayland-layer-shell
+        glyph-wayland-wlr-gamma-control
+        glyph-wayland-ext-session-lock
+        glyph-x11-randr
+        glyph-platform-linux
+        glyph-platform-linux-wayland
+        glyph-nix-recipe
+        glyph-guix-recipe
+        glyph-nix-package
+        glyph-guix-package
+        glyph-nix-default-nix
+        glyph-guix-guix-scm
+        glyph-guix-channel
+        glyph-packaged-guix-nix
+        glyph-output-html-pdf-text
+        glyph-lsp-server
+        glyph-rules-95
+        glyph-packages-35
+        glyph-db-mysql
+        glyph-tests-99-passing
+        glyph-tests-303-passing
+        glyph-wcag-2.1-aa
+        glyph-development-no-backend-needed
+        glyph-stack-react-vite-tailwind
+        glyph-i18n-eight-languages
+        glyph-prs-welcome
+        glyph-vcs-codeberg
+        glyph-vcs-github))
+
 ;; ====== The two sets ======
 ;;
-;; Every badge above is declared once and rendered twice.  The crystal copy --
-;; the frosted glass in the system sans font, with the colors the badge asks
-;; for -- takes the plain id, so `lang-python' is the badge a project links to.
+;; Every badge above is declared once and rendered twice.  The frosted-glass
+;; copy takes the plain id, so `lang-python' is the badge a project links to.
 ;; The finish the set shipped with before the glass, the subtle shadow, is kept
 ;; beside it under a `showcase-' id, so the old look is still browsable in the
 ;; gallery and a row of both sets shows what changed.
 
-(define (crystal-badge glyph)
-  "GLYPH behind the frosted glass, in the system sans font."
-  (cons (cons 'style 'crystal)
+(define (glass-badge glyph)
+  "GLYPH behind the frosted glass."
+  (cons (cons 'style 'frosted-glass)
         (filter (lambda (entry) (not (eq? (car entry) 'style))) glyph)))
 
 (define (showcase-badge glyph)
@@ -1098,11 +1328,14 @@
 
 (define ggg-glyphs
   (append
-   ;; The set a project links to, in crystal glass.
-   (map crystal-badge the-badges)
+   ;; The set a project links to, in frosted glass.
+   (map glass-badge the-badges)
    ;; The same badges as the showcase keeps them, in the shadow finish.
    (map showcase-badge the-badges)
-   ;; The glass in the other palettes, and in a monospace font.
+   ;; The versions, layers, recipes and facts the checkouts beside ggg state.
+   (map glass-badge the-fact-badges)
+   (map showcase-badge the-fact-badges)
+   ;; The crystal glass in the other palettes, and in a monospace font.
    (list glyph-crystal-gnu-guix
          glyph-crystal-scheme-guile
          glyph-crystal-lang-python

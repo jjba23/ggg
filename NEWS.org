@@ -3,6 +3,31 @@
 #+email: jjbigorra@gmail.com
 #+options: toc:nil
 
+* 2.2.0 (2026-11-29)
+
+** Changed
+
+- The =frosted-glass= finish reads with more contrast: the reflection and the
+  hairline rim are stronger, so the glass stands out against a light page, while
+  the frost over the plate keeps the strength it had, so the colors a glyph asks
+  for are not washed out.
+- The badge set in =glyphs/jjba23.scm= now wears the =frosted-glass= finish
+  under its plain ids: =lang-python=, =license-mit= and the rest keep their
+  names, so a project that links to them gets the new glass without changing a
+  link.  =crystal= and =crystal-mono= remain one =--list-styles= away.
+
+** Added
+
+- 43 badges for the facts the checkouts beside ggg state, all in the same
+  frosted glass: the toolchain versions (=rust-1.92+=, =guile-3.0+=,
+  =gtk-4.18+=), the desktop layers (=wayland-layer-shell=, =x11-randr=,
+  =platform-linux-wayland=), the packaging recipes (=guix-recipe=,
+  =nix-package=, =guix-channel=), the licences (=license-cc-by-4.0=,
+  =license-cc0-1.0=, =docs-license-cc-by-4.0=), the releases and test counts
+  (=release-1.40.2=, =tests-303-passing=, =wcag-2.1-aa=), and =vcs-codeberg=
+  and =vcs-github=.  Each arrives with its =showcase-= twin, so the file now
+  renders 280 badges from 136 declarations.
+
 * 2.1.6 (2026-11-26)
 
 ** Changed
