@@ -1040,6 +1040,14 @@
   (fact-badge 'release-1.40.2 "release" "1.40.2" 'gear
               'catppuccin-mocha-sapphire))
 
+(define glyph-release-1.40.3
+  (fact-badge 'release-1.40.3 "release" "1.40.3" 'gear
+              'catppuccin-mocha-sapphire))
+
+(define glyph-release-0.23.2
+  (fact-badge 'release-0.23.2 "release" "0.23.2" 'gear
+              'catppuccin-mocha-sapphire))
+
 (define glyph-rust-1.92
   (fact-badge 'rust-1.92 "Rust" "1.92" 'rust 'catppuccin-mocha-peach))
 
@@ -1172,6 +1180,8 @@
         glyph-version-0.8.3
         glyph-release-0.23.1
         glyph-release-1.40.2
+        glyph-release-1.40.3
+        glyph-release-0.23.2
         glyph-rust-1.92
         glyph-rust-1.92+
         glyph-guile-3.0
