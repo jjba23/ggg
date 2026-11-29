@@ -1209,16 +1209,36 @@
 
 ;; ====== The two sets ======
 ;;
-;; Every badge above is declared once and rendered twice.  The frosted-glass
-;; copy takes the plain id, so `lang-python' is the badge a project links to.
-;; The finish the set shipped with before the glass, the subtle shadow, is kept
-;; beside it under a `showcase-' id, so the old look is still browsable in the
-;; gallery and a row of both sets shows what changed.
+;; Every badge above is declared once and rendered twice.  The glass copy takes
+;; the plain id, so `lang-python' is the badge a project links to.  The finish
+;; the set shipped with before the glass, the subtle shadow, is kept beside it
+;; under a `showcase-' id, so the old look is still browsable in the gallery and
+;; a row of both sets shows what changed.
+;;
+;; The glass is two finishes, not one: the collection's own badges and the
+;; toolchain it runs on wear the crystal glass -- a plate with a warm light
+;; behind it -- so the family reads as a family and its toolchain sits a step
+;; softer, while everything else wears the quieter frosted glass.
+
+(define crystal-badge-ids
+  '(bewaking byggsteg byggsteg-github github-mirror lucidplan hygguile
+    veritas symbanta maak jointhefreeworld-org
+    lang-typescript web-react build-vite build-ninja ci-github-actions
+    ci-woodpecker deploy-shepherd dev-podman web-caddy obs-prometheus
+    obs-grafana data-json data-yaml dev-wayland test-junit))
+
+(define (crystal-badge glyph)
+  "GLYPH behind the crystal glass."
+  (cons (cons 'style 'crystal)
+        (filter (lambda (entry) (not (eq? (car entry) 'style))) glyph)))
 
 (define (glass-badge glyph)
-  "GLYPH behind the frosted glass."
-  (cons (cons 'style 'frosted-glass)
-        (filter (lambda (entry) (not (eq? (car entry) 'style))) glyph)))
+  "GLYPH behind the glass: crystal for the collection's own badges and its
+ toolchain, frosted glass for everything else."
+  (if (memq (assq-ref glyph 'id) crystal-badge-ids)
+      (crystal-badge glyph)
+      (cons (cons 'style 'frosted-glass)
+            (filter (lambda (entry) (not (eq? (car entry) 'style))) glyph))))
 
 (define (showcase-badge glyph)
   "GLYPH under a `showcase-' id, in the shadow finish it shipped with."

@@ -372,7 +372,7 @@ settles into a soft elevation shade at the bottom, plus a faint inner edge."
                           (ry ,(rounded (max 0 (- radius 0.3))))
                           (fill "none")
                           (stroke "#ffffff")
-                          (stroke-opacity 0.14)
+                          (stroke-opacity 0.12)
                           (stroke-width 0.6)) ""))))))
 
 (define (plastic-skin ctx)
@@ -402,8 +402,8 @@ darkens, with a bright inner bevel and a soft text shadow."
                           (ry ,(rounded (max 0 (- radius 0.35))))
                           (fill "none")
                           (stroke "#ffffff")
-                          (stroke-opacity 0.3)
-                          (stroke-width 0.7)) ""))))))
+                          (stroke-opacity 0.15)
+                          (stroke-width 0.6)) ""))))))
 
 (define (frosted-glass-skin ctx)
   "A frosted glass badge: a translucent white frost and a soft reflection
@@ -416,11 +416,11 @@ behind a crisp hairline border."
         (radius (ctx-value ctx 'radius)))
     `((defs . (,(clip-rect clip width height radius)
                ,(linear-gradient frost
-                                 '(("0%" "#ffffff" 0.22)
-                                   ("55%" "#ffffff" 0.08)
-                                   ("100%" "#ffffff" 0.03)))
+                                 '(("0%" "#ffffff" 0.10)
+                                   ("55%" "#ffffff" 0.03)
+                                   ("100%" "#ffffff" 0.02)))
                ,(radial-gradient shine
-                                 '(("0%" "#ffffff" 0.55)
+                                 '(("0%" "#ffffff" 0.20)
                                    ("100%" "#ffffff" 0))
                                  #:cx "30%" #:cy "18%" #:r "75%")))
       (overlays . ((g (@ (clip-path ,(format #f "url(#~a)" clip)))
@@ -437,8 +437,8 @@ behind a crisp hairline border."
                           (ry ,(rounded (max 0 (- radius 0.5))))
                           (fill "none")
                           (stroke "#ffffff")
-                          (stroke-opacity 0.9)
-                          (stroke-width 1.2)) ""))))))
+                          (stroke-opacity 0.3)
+                          (stroke-width 0.9)) ""))))))
 
 (define (frutiger-skin ctx)
   "A Frutiger Aero badge: a sky-tinted gloss, a hard specular highlight and a
@@ -454,16 +454,16 @@ brighter, rounder border, the look of late-2000s glass."
     `((radius . ,radius)
       (defs . (,(clip-rect clip width height radius)
                ,(linear-gradient sky
-                                 '(("0%" "#9fe4ff" 0.28)
-                                   ("48%" "#a9f5e1" 0.10)
+                                 '(("0%" "#9fe4ff" 0.20)
+                                   ("48%" "#a9f5e1" 0.07)
                                    ("100%" "#ffffff" 0.02)))
                ,(linear-gradient gloss
-                                  '(("0%" "#ffffff" 0.55)
-                                    ("34%" "#ffffff" 0.18)
+                                  '(("0%" "#ffffff" 0.35)
+                                    ("34%" "#ffffff" 0.12)
                                     ("50%" "#ffffff" 0.02)
                                     ("100%" "#ffffff" 0)))
                ,(radial-gradient shine
-                                 '(("0%" "#ffffff" 0.55)
+                                 '(("0%" "#ffffff" 0.32)
                                    ("100%" "#ffffff" 0))
                                  #:cx "26%" #:cy "16%" #:r "62%")
                ,(drop-shadow-filter text-shadow
@@ -484,8 +484,8 @@ brighter, rounder border, the look of late-2000s glass."
                           (ry ,(rounded (max 0 (- radius 0.45))))
                           (fill "none")
                           (stroke "#ffffff")
-                          (stroke-opacity 0.55)
-                          (stroke-width 0.9)) ""))))))
+                          (stroke-opacity 0.28)
+                          (stroke-width 0.7)) ""))))))
 
 (define (neon-skin ctx)
   "A neon badge: every section becomes a dark plate with a crisp glowing
@@ -499,11 +499,11 @@ blur that would soften it."
                       (tint (lookup section 'background) 0.35)))
       (border . ((g (@ (shape-rendering "geometricPrecision")
                        (filter ,(format #f "url(#~a)" glow)))
-                    ,@(section-outlines ctx '((stroke-width 1.8)
-                                              (stroke-opacity 0.6))))
+                    ,@(section-outlines ctx '((stroke-width 1.4)
+                                              (stroke-opacity 0.45))))
                  (g (@ (shape-rendering "geometricPrecision"))
-                    ,@(section-outlines ctx '((stroke-width 1)
-                                              (stroke-opacity 1)))))))))
+                    ,@(section-outlines ctx '((stroke-width 0.9)
+                                              (stroke-opacity 0.8)))))))))
 
 ;; The type the two crystal variants are set in.  Each stack names the system
 ;; face first and then falls back to a generic family, so a renderer without it
@@ -546,21 +546,21 @@ changes, so a row of the two variants still lines up."
       (font-scale . ,font-scale)
       (defs . (,(clip-rect clip width height radius)
                ,(radial-gradient warm
-                                 '(("0%" "#ffcf9e" 0.45)
+                                 '(("0%" "#ffcf9e" 0.18)
                                    ("100%" "#ffcf9e" 0))
                                  #:cx "50%" #:cy "50%" #:r "50%")
                ,(radial-gradient cool
-                                 '(("0%" "#ffb3cf" 0.4)
+                                 '(("0%" "#ffb3cf" 0.15)
                                    ("100%" "#ffb3cf" 0))
                                  #:cx "50%" #:cy "50%" #:r "50%")
                ;; The frost stays faint where the label sits, so the text keeps
                ;; the contrast its colors were chosen for.
                ,(linear-gradient frost
-                                 '(("0%" "#ffffff" 0.24)
-                                   ("32%" "#ffffff" 0.04)
-                                   ("100%" "#ffffff" 0.09)))
+                                 '(("0%" "#ffffff" 0.08)
+                                   ("32%" "#ffffff" 0.02)
+                                   ("100%" "#ffffff" 0.03)))
                ,(linear-gradient sheen
-                                 '(("0%" "#ffffff" 0.42)
+                                 '(("0%" "#ffffff" 0.07)
                                    ("60%" "#ffffff" 0)))
                ,(blur-filter soften #:blur 2.2)
                ,(drop-shadow-filter text-shadow
@@ -593,7 +593,7 @@ changes, so a row of the two variants still lines up."
                           (ry ,(rounded (max 0 (- radius 0.4))))
                           (fill "none")
                           (stroke "#000000")
-                          (stroke-opacity 0.07)
+                          (stroke-opacity 0.05)
                           (stroke-width 1.4)) "")
                  (rect (@ (x 0.5) (y 0.5)
                           (width ,(rounded (- width 1)))
@@ -602,8 +602,8 @@ changes, so a row of the two variants still lines up."
                           (ry ,(rounded (max 0 (- radius 0.5))))
                           (fill "none")
                           (stroke "#ffffff")
-                          (stroke-opacity 0.55)
-                          (stroke-width 0.9)) ""))))))
+                          (stroke-opacity 0.28)
+                          (stroke-width 0.7)) ""))))))
 
 (define (style-skin style ctx)
   "The skin of STYLE (a symbol from STYLE-NAMES) for the geometry in CTX."

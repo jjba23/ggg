@@ -457,12 +457,12 @@ MK-GLYPH returns a list holding the svg element."
     (let ((xml (render-style 'frosted-glass)))
       (and (string-contains xml "url(#ggg-scheme-guile-test-frost)")
            (string-contains xml "<ellipse")
-           (string-contains xml "stroke-opacity=\"0.9\""))))
+           (string-contains xml "stroke-opacity=\"0.3\""))))
 
   (test-assert "material adds a sheen and an inner elevation shade"
     (let ((xml (render-style 'material)))
       (and (string-contains xml "url(#ggg-scheme-guile-test-sheen)")
-           (string-contains xml "stroke-opacity=\"0.14\""))))
+           (string-contains xml "stroke-opacity=\"0.12\""))))
 
   (test-assert "frutiger rounds the corners much more and tints the glass"
     (let ((xml (render-style 'frutiger)))
@@ -473,8 +473,8 @@ MK-GLYPH returns a list holding the svg element."
   (test-assert "neon draws dark plates with crisp glowing outlines and bright text"
     (let ((xml (render-style 'neon)))
       (and (string-contains xml "url(#ggg-scheme-guile-test-glow)")
-           (string-contains xml "stroke-width=\"1.8\"")
-           (string-contains xml "stroke-width=\"1\"")
+           (string-contains xml "stroke-width=\"1.4\"")
+           (string-contains xml "stroke-width=\"0.9\"")
            ;; Text is brightened instead of blurred, so it stays legible.
            (not (string-contains xml "text-glow"))
            (not (string-contains xml "fill=\"#cdd6f4\""))
@@ -700,7 +700,7 @@ MK-GLYPH returns a list holding the svg element."
                "lang-python" "build-cmake" "test-jest"
                "db-postgresql" "ci-buildkite" "docs-markdown")))
 
-    (test-assert "every project badge is a frosted-glass badge with a shadow twin to keep"
+    (test-assert "every project badge is a glass badge with a shadow twin to keep"
       (let* ((ids (map glyph-id main-glyphs))
              (twins (filter (lambda (id)
                               (string-prefix? "showcase-" id))
@@ -717,17 +717,28 @@ MK-GLYPH returns a list holding the svg element."
              (every (lambda (id)
                       (eq? 'shadow (glyph-style (badge id))))
                     twins)
-             ;; ... and the plain id of that badge is the frosted-glass one.
+             ;; ... and the plain id of that badge is one of the two glasses.
              (every (lambda (id)
-                      (eq? 'frosted-glass (glyph-style (badge id))))
+                      (memq (glyph-style (badge id)) '(frosted-glass crystal)))
                     bases)
              ;; The other way round too, so the two sets have no gap.
              (every (lambda (id)
                       (member (string-append "showcase-" id) ids))
                     (filter (lambda (id)
-                              (and (eq? 'frosted-glass (glyph-style (badge id)))
+                              (and (memq (glyph-style (badge id))
+                                         '(frosted-glass crystal))
                                    (not (string-prefix? "crystal-" id))))
                             ids)))))
+
+    (test-assert "the collection's own badges wear the crystal glass"
+      (every (lambda (id)
+               (eq? 'crystal
+                    (glyph-style (find (lambda (glyph)
+                                         (equal? (glyph-id glyph) id))
+                                       main-glyphs))))
+             '("bewaking" "byggsteg" "maak" "hygguile" "veritas"
+               "symbanta" "lucidplan" "jointhefreeworld-org"
+               "lang-typescript" "ci-github-actions" "dev-wayland")))
 
     (test-assert "showcase ids do not collide with the main glyph file"
       (null? (lset-intersection string=? (map glyph-id main-glyphs)

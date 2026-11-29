@@ -3,6 +3,25 @@
 #+email: jjbigorra@gmail.com
 #+options: toc:nil
 
+* 2.3.0 (2026-11-29)
+
+** Changed
+
+- Every finish draws its hairline more quietly: the frosted glass, the crystal
+  glass, the Frutiger glass, the plastic bevel, the material edge and the neon
+  outline all lost about half their rim, so a badge reads as a plate rather
+  than as a frame.
+- The glass sheens are fainter where the label sits, and all ten finishes now
+  keep their text at 4.5:1 or better against the plate they paint.  Measured on
+  the set's own palette pair -- =eff1f5= on a =subtext1= label, =mocha-base= on
+  a mocha accent -- the weakest finish is =frutiger= at 4.58:1, and every
+  accent side clears 8.8:1.
+- The collection's own badges (=bewaking=, =byggsteg=, =maak=, =hygguile=,
+  =veritas=, =symbanta=, =lucidplan=, =jointhefreeworld-org=) and the toolchain
+  it runs on (=lang-typescript=, =ci-github-actions=, =dev-wayland= and the
+  rest) now wear the =crystal= glass, so 25 of the 136 declarations are crystal
+  where none were before.  Everything else stays in frosted glass.
+
 * 2.2.0 (2026-11-29)
 
 ** Changed
