@@ -24,7 +24,7 @@
 ;; release' copies it into guix.scm.  A release therefore starts by editing the
 ;; line below, and `maak release' does the rest.
 (define ggg-version
-  "2.3.1")
+  "2.3.2")
 
 (define ggg-homepage
   "https://github.com/jjba23/ggg")
