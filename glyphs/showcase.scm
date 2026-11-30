@@ -12,7 +12,8 @@
 ;;
 ;; --keep is needed because ggg clears the destination directory by default,
 ;; which would remove the badges produced from glyphs/jjba23.scm. `maak run`
-;; renders both files into ./dist, and `maak showcase` renders only this one.
+;; renders both files into ./dist, and `maak showcase` renders only this one,
+;; which loads glyphs/jjba23.scm so it can render the old look of that set too.
 ;;
 ;; Every badge labels itself with the Catppuccin palette (the mocha flavor). The
 ;; second section picks the accent that sits closest to the project's own hue --
@@ -25,7 +26,27 @@
 ;; flavor is a matter of changing the theme prefix in `catppuccin' below.
 
 (define-module (ggg config)
-  #:declarative? #t)
+  ;; Not declarative: the compiler cannot see through the `load' below, and a
+  ;; declarative module is one whose definitions it can assume it has seen.
+  #:declarative? #f)
+
+;; ====== The set this file reuses ======
+;;
+;; glyphs/jjba23.scm declares the badges a project links to, each once, and
+;; renders them in the crystal glass.  The subtle `shadow' finish those
+;; declarations name is the look the set shipped with before the glass, so this
+;; file renders the same declarations under a `showcase-' id and the old look
+;; stays browsable beside the crystal set -- written once, in the file that owns
+;; it.
+;;
+;; The load comes first so that the badges declared below replace any binding of
+;; the same name the loaded file defines; `the-badges' and `the-fact-badges'
+;; already hold that file's own values by then.
+;;
+;; `current-filename' is the path the load knows about; a copy of this file
+;; piped in on standard input has none, so the fallback is the checkout's own.
+(load (in-vicinity (dirname (or (current-filename) "glyphs/showcase.scm"))
+                   "jjba23.scm"))
 
 ;; ====== Helpers ======
 
@@ -694,207 +715,226 @@ two crystal finishes."
   (styled-badge 'style-crystal-mono "Mono" 'terminal-prompt "glass" 'mauve
                 'crystal-mono))
 
+;; ====== The old look of the main set ======
+;;
+;; The badges loaded from glyphs/jjba23.scm above, under a `showcase-' id and in
+;; the finish they declare, so the old look stays browsable beside the crystal
+;; set a project links to.
+
+(define (showcase-badge glyph)
+  "GLYPH under a `showcase-' id, in the finish it declares."
+  (cons (cons 'id (string->symbol
+                   (string-append "showcase-"
+                                  (symbol->string (assq-ref glyph 'id)))))
+        (filter (lambda (entry) (not (eq? (car entry) 'id))) glyph)))
+
+(define old-look-badges
+  (map showcase-badge (append the-badges the-fact-badges)))
+
 (define ggg-glyphs
-  ;; Languages
-  (list glyph-python
-        glyph-javascript
-        glyph-typescript
-        glyph-go
-        glyph-swift
-        glyph-cplusplus
-        glyph-dart
-        glyph-elixir
-        glyph-erlang
-        glyph-lua
-        glyph-julia
-        glyph-perl
-        glyph-ocaml
-        glyph-crystal
-        glyph-nim
-        glyph-dotnet
-        glyph-fsharp
-        glyph-fortran
-        glyph-haskell
-        glyph-java
-        glyph-kotlin
-        glyph-scala
-        glyph-webassembly
-        ;; Web frameworks and tools
-        glyph-react
-        glyph-svelte
-        glyph-astro
-        glyph-nextjs
-        glyph-nuxt
-        glyph-vite
-        glyph-tailwindcss
-        glyph-bootstrap
-        glyph-html5
-        glyph-markdown
-        glyph-graphql
-        glyph-htmx
-        glyph-django
-        glyph-fastapi
-        glyph-flask
-        glyph-laravel
-        glyph-springboot
-        glyph-ktor
-        glyph-flutter
-        glyph-jetpackcompose
-        glyph-electron
-        glyph-express
-        glyph-nestjs
-        glyph-preact
-        glyph-remix
-        glyph-phoenixframework
-        glyph-gatsby
-        glyph-qt
-        glyph-apollographql
-        glyph-openapiinitiative
-        glyph-postman
-        glyph-insomnia
-        ;; Data and infrastructure
-        glyph-postgresql
-        glyph-mysql
-        glyph-mariadb
-        glyph-sqlite
-        glyph-mongodb
-        glyph-redis
-        glyph-clickhouse
-        glyph-duckdb
-        glyph-elasticsearch
-        glyph-prisma
-        glyph-supabase
-        glyph-kubernetes
-        glyph-podman
-        glyph-terraform
-        glyph-ansible
-        glyph-nginx
-        glyph-apache
-        glyph-rabbitmq
-        glyph-apachekafka
-        glyph-apachespark
-        glyph-apacheflink
-        glyph-apacheairflow
-        glyph-celery
-        glyph-cockroachlabs
-        glyph-influxdb
-        glyph-neo4j
-        glyph-helm
-        glyph-containerd
-        glyph-envoyproxy
-        glyph-caddy
-        ;; Security and networking
-        glyph-openssl
-        glyph-wireguard
-        glyph-tailscale
-        ;; Version control, cloud and CI
-        glyph-github
-        glyph-gitlab
-        glyph-gitea
-        glyph-bitbucket
-        glyph-codeberg
-        glyph-githubactions
-        glyph-circleci
-        glyph-vercel
-        glyph-netlify
-        glyph-cloudflare
-        glyph-googlecloud
-        glyph-firebase
-        glyph-digitalocean
-        glyph-render
-        glyph-flydotio
-        ;; Observability
-        glyph-grafana
-        glyph-prometheus
-        glyph-sentry
-        glyph-datadog
-        ;; Operating systems and desktops
-        glyph-ubuntu
-        glyph-archlinux
-        glyph-opensuse
-        glyph-freebsd
-        glyph-openbsd
-        glyph-alpinelinux
-        glyph-gnome
-        glyph-kde
-        glyph-xfce
-        glyph-wayland
-        ;; Editors, IDEs and shells
-        glyph-vim
-        glyph-helix
-        glyph-sublimetext
-        glyph-zed
-        glyph-intellijidea
-        glyph-tmux
-        glyph-zsh
-        glyph-gnubash
-        glyph-fishshell
-        glyph-nushell
-        ;; AI and data science
-        glyph-huggingface
-        glyph-pytorch
-        glyph-tensorflow
-        glyph-ollama
-        glyph-jupyter
-        glyph-numpy
-        glyph-pandas
-        ;; Testing and build tooling
-        glyph-jest
-        glyph-vitest
-        glyph-cypress
-        glyph-pytest
-        glyph-eslint
-        glyph-prettier
-        glyph-esbuild
-        glyph-npm
-        glyph-pnpm
-        glyph-bun
-        glyph-deno
-        ;; Media, design and notes
-        glyph-blender
-        glyph-krita
-        glyph-excalidraw
-        glyph-obsstudio
-        glyph-ffmpeg
-        glyph-libreoffice
-        glyph-obsidian
-        glyph-notion
-        glyph-wikipedia
-        glyph-latex
-        ;; Chat and community
-        glyph-discord
-        glyph-telegram
-        glyph-matrix
-        glyph-reddit
-        ;; Theme variants
-        glyph-theme-catppuccin-mocha
-        glyph-theme-catppuccin-macchiato
-        glyph-theme-catppuccin-frappe
-        glyph-theme-catppuccin-latte
-        glyph-theme-doom-one
-        glyph-theme-doom-one-light
-        glyph-theme-dracula
-        glyph-theme-dracula-alucard
-        glyph-theme-solarized-dark
-        glyph-theme-solarized-light
-        glyph-theme-modus-operandi
-        glyph-theme-modus-vivendi
-        ;; Styles
-        glyph-style-flat
-        glyph-style-square
-        glyph-style-shadow
-        glyph-style-plastic
-        glyph-style-frosted-glass
-        glyph-style-material
-        glyph-style-frutiger
-        glyph-style-neon
-        glyph-style-frutiger-sky
-        glyph-style-frutiger-aqua
-        glyph-style-frutiger-mint
-        glyph-style-frutiger-sunrise
-        glyph-style-plastic-ggg
-        glyph-style-frosted-cube
-        glyph-style-material-slate
-        glyph-style-neon-synth
-        glyph-style-crystal
-        glyph-style-crystal-mono))
+  (append
+   ;; Languages
+   (list glyph-python
+         glyph-javascript
+         glyph-typescript
+         glyph-go
+         glyph-swift
+         glyph-cplusplus
+         glyph-dart
+         glyph-elixir
+         glyph-erlang
+         glyph-lua
+         glyph-julia
+         glyph-perl
+         glyph-ocaml
+         glyph-crystal
+         glyph-nim
+         glyph-dotnet
+         glyph-fsharp
+         glyph-fortran
+         glyph-haskell
+         glyph-java
+         glyph-kotlin
+         glyph-scala
+         glyph-webassembly
+         ;; Web frameworks and tools
+         glyph-react
+         glyph-svelte
+         glyph-astro
+         glyph-nextjs
+         glyph-nuxt
+         glyph-vite
+         glyph-tailwindcss
+         glyph-bootstrap
+         glyph-html5
+         glyph-markdown
+         glyph-graphql
+         glyph-htmx
+         glyph-django
+         glyph-fastapi
+         glyph-flask
+         glyph-laravel
+         glyph-springboot
+         glyph-ktor
+         glyph-flutter
+         glyph-jetpackcompose
+         glyph-electron
+         glyph-express
+         glyph-nestjs
+         glyph-preact
+         glyph-remix
+         glyph-phoenixframework
+         glyph-gatsby
+         glyph-qt
+         glyph-apollographql
+         glyph-openapiinitiative
+         glyph-postman
+         glyph-insomnia
+         ;; Data and infrastructure
+         glyph-postgresql
+         glyph-mysql
+         glyph-mariadb
+         glyph-sqlite
+         glyph-mongodb
+         glyph-redis
+         glyph-clickhouse
+         glyph-duckdb
+         glyph-elasticsearch
+         glyph-prisma
+         glyph-supabase
+         glyph-kubernetes
+         glyph-podman
+         glyph-terraform
+         glyph-ansible
+         glyph-nginx
+         glyph-apache
+         glyph-rabbitmq
+         glyph-apachekafka
+         glyph-apachespark
+         glyph-apacheflink
+         glyph-apacheairflow
+         glyph-celery
+         glyph-cockroachlabs
+         glyph-influxdb
+         glyph-neo4j
+         glyph-helm
+         glyph-containerd
+         glyph-envoyproxy
+         glyph-caddy
+         ;; Security and networking
+         glyph-openssl
+         glyph-wireguard
+         glyph-tailscale
+         ;; Version control, cloud and CI
+         glyph-github
+         glyph-gitlab
+         glyph-gitea
+         glyph-bitbucket
+         glyph-codeberg
+         glyph-githubactions
+         glyph-circleci
+         glyph-vercel
+         glyph-netlify
+         glyph-cloudflare
+         glyph-googlecloud
+         glyph-firebase
+         glyph-digitalocean
+         glyph-render
+         glyph-flydotio
+         ;; Observability
+         glyph-grafana
+         glyph-prometheus
+         glyph-sentry
+         glyph-datadog
+         ;; Operating systems and desktops
+         glyph-ubuntu
+         glyph-archlinux
+         glyph-opensuse
+         glyph-freebsd
+         glyph-openbsd
+         glyph-alpinelinux
+         glyph-gnome
+         glyph-kde
+         glyph-xfce
+         glyph-wayland
+         ;; Editors, IDEs and shells
+         glyph-vim
+         glyph-helix
+         glyph-sublimetext
+         glyph-zed
+         glyph-intellijidea
+         glyph-tmux
+         glyph-zsh
+         glyph-gnubash
+         glyph-fishshell
+         glyph-nushell
+         ;; AI and data science
+         glyph-huggingface
+         glyph-pytorch
+         glyph-tensorflow
+         glyph-ollama
+         glyph-jupyter
+         glyph-numpy
+         glyph-pandas
+         ;; Testing and build tooling
+         glyph-jest
+         glyph-vitest
+         glyph-cypress
+         glyph-pytest
+         glyph-eslint
+         glyph-prettier
+         glyph-esbuild
+         glyph-npm
+         glyph-pnpm
+         glyph-bun
+         glyph-deno
+         ;; Media, design and notes
+         glyph-blender
+         glyph-krita
+         glyph-excalidraw
+         glyph-obsstudio
+         glyph-ffmpeg
+         glyph-libreoffice
+         glyph-obsidian
+         glyph-notion
+         glyph-wikipedia
+         glyph-latex
+         ;; Chat and community
+         glyph-discord
+         glyph-telegram
+         glyph-matrix
+         glyph-reddit
+         ;; Theme variants
+         glyph-theme-catppuccin-mocha
+         glyph-theme-catppuccin-macchiato
+         glyph-theme-catppuccin-frappe
+         glyph-theme-catppuccin-latte
+         glyph-theme-doom-one
+         glyph-theme-doom-one-light
+         glyph-theme-dracula
+         glyph-theme-dracula-alucard
+         glyph-theme-solarized-dark
+         glyph-theme-solarized-light
+         glyph-theme-modus-operandi
+         glyph-theme-modus-vivendi
+         ;; Styles
+         glyph-style-flat
+         glyph-style-square
+         glyph-style-shadow
+         glyph-style-plastic
+         glyph-style-frosted-glass
+         glyph-style-material
+         glyph-style-frutiger
+         glyph-style-neon
+         glyph-style-frutiger-sky
+         glyph-style-frutiger-aqua
+         glyph-style-frutiger-mint
+         glyph-style-frutiger-sunrise
+         glyph-style-plastic-ggg
+         glyph-style-frosted-cube
+         glyph-style-material-slate
+         glyph-style-neon-synth
+         glyph-style-crystal
+         glyph-style-crystal-mono)
+   ;; The finish the main set shipped with before the glass.
+   old-look-badges))

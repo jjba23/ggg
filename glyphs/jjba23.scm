@@ -29,14 +29,16 @@
 ;; Woodpecker CI badges, and the Shepherd, Podman, Caddy, Prometheus, Grafana,
 ;; JSON, YAML, Wayland and JUnit badges take the hue of the thing they name.
 ;;
-;; Every badge is declared once, at the end of this file, and rendered twice:
-;; in frosted glass under its plain id -- the set a project links to -- and in
-;; the subtle `shadow' finish under a `showcase-' id, which keeps the look the
-;; set shipped with before the glass. The `Crystal glass, in the other palettes'
+;; Every badge is declared once, at the end of this file, and rendered here in
+;; the crystal glass under its plain id -- the set a project links to. The
+;; subtle `shadow' finish each declaration names is the look the set shipped
+;; with before the glass; glyphs/showcase.scm renders the same declarations in
+;; it, under a `showcase-' id, so the old look stays browsable in the gallery
+;; while this file is one finish. The `Crystal glass, in the other palettes'
 ;; group adds eight badges in the Doom, Dracula, Solarized and Modus palettes,
 ;; four of them in the monospace variant. The group after it, `The facts the
 ;; projects beside ggg state', adds the versions, layers, recipes and test
-;; counts those checkouts name, in the same frosted glass.
+;; counts those checkouts name, in the same glass.
 ;;
 ;; `ggg --list-colors` prints every theme and color; see the README for the
 ;; other palettes.
@@ -984,7 +986,7 @@
 ;; versions, the desktop layers, the packaging recipes and the licence, release
 ;; and test facts their READMEs state.  They keep the palette of the set above --
 ;; a latte `subtext1' label with `base' ink, a mocha accent with the dark
-;; `mocha-base' ink -- and are drawn in the same frosted glass.
+;; `mocha-base' ink -- and are drawn in the same crystal glass.
 
 (define (fact-badge id label text logo accent)
   "A two-section badge: LOGO beside LABEL, and TEXT on ACCENT."
@@ -1217,44 +1219,19 @@
         glyph-vcs-codeberg
         glyph-vcs-github))
 
-;; ====== The two sets ======
+;; ====== The set ======
 ;;
-;; Every badge above is declared once and rendered twice.  The glass copy takes
-;; the plain id, so `lang-python' is the badge a project links to.  The finish
-;; the set shipped with before the glass, the subtle shadow, is kept beside it
-;; under a `showcase-' id, so the old look is still browsable in the gallery and
-;; a row of both sets shows what changed.
-;;
-;; The glass is two finishes, not one: the collection's own badges and the
-;; toolchain it runs on wear the crystal glass -- a plate with a warm light
-;; behind it -- so the family reads as a family and its toolchain sits a step
-;; softer, while everything else wears the quieter frosted glass.
-
-(define crystal-badge-ids
-  '(bewaking byggsteg byggsteg-github github-mirror lucidplan hygguile
-    veritas symbanta maak jointhefreeworld-org
-    lang-typescript web-react build-vite build-ninja ci-github-actions
-    ci-woodpecker deploy-shepherd dev-podman web-caddy obs-prometheus
-    obs-grafana data-json data-yaml dev-wayland test-junit))
+;; Every badge above is declared once and rendered here in one finish: the
+;; crystal glass takes the plain id, so `lang-python' is the badge a project
+;; links to.  The declarations keep the finish the set shipped with before the
+;; glass -- the subtle shadow -- because that is what glyphs/showcase.scm renders
+;; them in under a `showcase-' id, so the old look is still browsable in the
+;; gallery and a row of both shows what changed.
 
 (define (crystal-badge glyph)
   "GLYPH behind the crystal glass."
   (cons (cons 'style 'crystal)
         (filter (lambda (entry) (not (eq? (car entry) 'style))) glyph)))
-
-(define (glass-badge glyph)
-  "GLYPH behind the glass: crystal for the collection's own badges and its
- toolchain, frosted glass for everything else."
-  (if (memq (assq-ref glyph 'id) crystal-badge-ids)
-      (crystal-badge glyph)
-      (cons (cons 'style 'frosted-glass)
-            (filter (lambda (entry) (not (eq? (car entry) 'style))) glyph))))
-
-(define (showcase-badge glyph)
-  "GLYPH under a `showcase-' id, in the shadow finish it shipped with."
-  (cons (cons 'id (string->symbol
-                   (string-append "showcase-" (symbol->string (assq-ref glyph 'id)))))
-        (filter (lambda (entry) (not (eq? (car entry) 'id))) glyph)))
 
 (define the-badges
   (list glyph-pipeline-succeeded
@@ -1358,13 +1335,11 @@
 
 (define ggg-glyphs
   (append
-   ;; The set a project links to, in frosted glass.
-   (map glass-badge the-badges)
-   ;; The same badges as the showcase keeps them, in the shadow finish.
-   (map showcase-badge the-badges)
-   ;; The versions, layers, recipes and facts the checkouts beside ggg state.
-   (map glass-badge the-fact-badges)
-   (map showcase-badge the-fact-badges)
+   ;; Every badge, in the crystal glass.
+   (map crystal-badge the-badges)
+   ;; The versions, layers, recipes and facts the checkouts beside ggg state,
+   ;; in the same glass.
+   (map crystal-badge the-fact-badges)
    ;; The crystal glass in the other palettes, and in a monospace font.
    (list glyph-crystal-gnu-guix
          glyph-crystal-scheme-guile

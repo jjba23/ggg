@@ -679,14 +679,21 @@ MK-GLYPH returns a list holding the svg element."
 (test-group "showcase"
   (let* ((main-glyphs (load-glyph-file "jjba23.scm"))
          (showcase-glyphs (load-glyph-file "showcase.scm"))
-         (showcase-ids (map glyph-id showcase-glyphs)))
+         (showcase-ids (map glyph-id showcase-glyphs))
+         ;; The collection this file declares itself.  The `showcase-' twins are
+         ;; the main set's declarations, rendered from the file it loads, so the
+         ;; claims about the showcase's own look and layout stop at its badges.
+         (own-glyphs (filter (lambda (glyph)
+                               (not (string-prefix? "showcase-"
+                                                    (glyph-id glyph))))
+                             showcase-glyphs)))
     (test-assert "the showcase covers plenty of logos"
-      (>= (length showcase-glyphs) 100))
+      (>= (length own-glyphs) 100))
 
     (test-assert "every showcase badge uses a logo"
       (every (lambda (glyph)
                (lookup (car (lookup glyph 'sections)) 'logo))
-             showcase-glyphs))
+             own-glyphs))
 
     (test-equal "the showcase configuration is valid"
       '()
@@ -700,45 +707,39 @@ MK-GLYPH returns a list holding the svg element."
                "lang-python" "build-cmake" "test-jest"
                "db-postgresql" "ci-buildkite" "docs-markdown")))
 
-    (test-assert "every project badge is a glass badge with a shadow twin to keep"
-      (let* ((ids (map glyph-id main-glyphs))
-             (twins (filter (lambda (id)
-                              (string-prefix? "showcase-" id))
-                            ids))
-             (bases (map (lambda (id)
-                           (substring id (string-length "showcase-")))
-                         twins))
-             (badge (lambda (id)
-                      (find (lambda (glyph)
-                              (equal? (glyph-id glyph) id))
-                            main-glyphs))))
+    (test-assert "the whole main glyph file wears the crystal glass"
+      ;; `crystal-mono' is the same glass with its labels set in a monospace
+      ;; font, so a badge that asks for it is as crystal as the rest.
+      (every (lambda (glyph)
+               (memq (glyph-style glyph) '(crystal crystal-mono)))
+             main-glyphs))
+
+    (test-assert "the main glyph file keeps no old-looking badge of its own"
+      (null? (filter (lambda (glyph)
+                       (string-prefix? "showcase-" (glyph-id glyph)))
+                     main-glyphs)))
+
+    (test-assert "every badge of the main glyph file keeps its old shadow twin in the showcase"
+      (let ((twins (filter (lambda (glyph)
+                             (string-prefix? "showcase-" (glyph-id glyph)))
+                           showcase-glyphs)))
         (and (>= (length twins) 50)
-             ;; Every shadow twin is a badge of its own, in the old finish.
-             (every (lambda (id)
-                      (eq? 'shadow (glyph-style (badge id))))
+             ;; Every twin is a badge of its own, in the finish it declares.
+             (every (lambda (glyph)
+                      (eq? 'shadow (glyph-style glyph)))
                     twins)
-             ;; ... and the plain id of that badge is one of the two glasses.
-             (every (lambda (id)
-                      (memq (glyph-style (badge id)) '(frosted-glass crystal)))
-                    bases)
+             ;; ... and it twins a badge the main glyph file renders in glass.
+             (every (lambda (glyph)
+                      (member (substring (glyph-id glyph)
+                                         (string-length "showcase-"))
+                              (map glyph-id main-glyphs)))
+                    twins)
              ;; The other way round too, so the two sets have no gap.
              (every (lambda (id)
-                      (member (string-append "showcase-" id) ids))
+                      (member (string-append "showcase-" id) showcase-ids))
                     (filter (lambda (id)
-                              (and (memq (glyph-style (badge id))
-                                         '(frosted-glass crystal))
-                                   (not (string-prefix? "crystal-" id))))
-                            ids)))))
-
-    (test-assert "the collection's own badges wear the crystal glass"
-      (every (lambda (id)
-               (eq? 'crystal
-                    (glyph-style (find (lambda (glyph)
-                                         (equal? (glyph-id glyph) id))
-                                       main-glyphs))))
-             '("bewaking" "byggsteg" "maak" "hygguile" "veritas"
-               "symbanta" "lucidplan" "jointhefreeworld-org"
-               "lang-typescript" "ci-github-actions" "dev-wayland")))
+                              (not (string-prefix? "crystal-" id)))
+                            (map glyph-id main-glyphs))))))
 
     (test-assert "showcase ids do not collide with the main glyph file"
       (null? (lset-intersection string=? (map glyph-id main-glyphs)
@@ -767,7 +768,9 @@ MK-GLYPH returns a list holding the svg element."
                                             showcase-glyphs))
                                'sections)))))
 
-    (test-assert "every showcase badge labels itself with catppuccin mocha"
+    ;; The `showcase-' twins are the one exception: they are the main set's own
+    ;; declarations, which label themselves with the latte gray.
+    (test-assert "every showcase badge of its own labels itself with catppuccin mocha"
       (every (lambda (glyph)
                (let ((label (car (lookup glyph 'sections))))
                  (every (lambda (key)
@@ -776,7 +779,7 @@ MK-GLYPH returns a list holding the svg element."
                                  (string-prefix? "catppuccin-mocha-"
                                                  (symbol->string name)))))
                         '(background color))))
-             showcase-glyphs))
+             own-glyphs))
 
     (test-assert "every showcase accent is a real theme color"
       (every (lambda (glyph)
@@ -784,7 +787,7 @@ MK-GLYPH returns a list holding the svg element."
                  (every (lambda (key)
                           (not (color-error (lookup accent key))))
                         '(background color))))
-             showcase-glyphs))
+             own-glyphs))
 
     (test-assert "the showcase second sections mix the theme families"
       (let* ((accent-name (lambda (glyph)
@@ -797,14 +800,14 @@ MK-GLYPH returns a list holding the svg element."
                                                (string-prefix? family name))
                                              '("catppuccin-" "doom-" "dracula-"
                                                "solarized-" "modus-")))
-                                     (map accent-name showcase-glyphs))))))
+                                     (map accent-name own-glyphs))))))
         (equal? (sort families string<?)
                 '("catppuccin-" "doom-" "dracula-" "modus-" "solarized-"))))
 
     (test-assert "every theme has a variant badge"
       (let ((accents (map (lambda (glyph)
                             (lookup (cadr (lookup glyph 'sections)) 'background))
-                          showcase-glyphs)))
+                          own-glyphs)))
         (every (lambda (accent) (member accent accents))
                '(catppuccin-mocha-mauve
                  catppuccin-macchiato-teal
