@@ -3,6 +3,28 @@
 #+email: jjbigorra@gmail.com
 #+options: toc:nil
 
+* 2.4.0 (2026-11-30)
+
+** Changed
+
+- Every badge of =glyphs/jjba23.scm= wears the =crystal= glass under its plain
+  id: =lang-python=, =license-mit= and the rest now come out like the
+  showcase's =maak= -- a plate lit from behind, rounded into a capsule and
+  rimmed with a bright hairline.  The 25 badges that already wore it are joined
+  by the other 113, and =crystal-mono= stays the one type variant.
+- The finish the set shipped with before the glass, the subtle =shadow=, moves
+  out of =glyphs/jjba23.scm= and into =glyphs/showcase.scm=, which loads that
+  file and renders the same declarations under their =showcase-= ids.  The old
+  look is still browsable in the gallery, the ids and the images are unchanged,
+  and the main file renders one finish instead of two; its declarations keep
+  naming =shadow= because that is the finish the showcase renders them in.
+
+** Removed
+
+- =glass-badge=, the helper that chose between =frosted-glass= and =crystal=
+  for the main set, and =crystal-badge-ids=, the list it chose from: with one
+  finish left, =crystal-badge= is all the choosing there is.
+
 * 2.3.2 (2026-11-29)
 
 ** Changed
