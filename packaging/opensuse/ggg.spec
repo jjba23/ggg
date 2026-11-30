@@ -104,6 +104,8 @@ guile -L ./src ./test/ggg-tests.scm
 %{_datadir}/ggg/resources/logos
 
 %changelog
+* Mon Nov 30 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.2
+- The release logic is one ritual, the same in every project: `maak release' writes the copies, the notes, the commit, the tag, the push and the release on the forge.
 * Mon Nov 09 2026 Josep Bigorra <jjbigorra@gmail.com> - 0.22.0-1
 - New upstream release: `maak production-server` starts the badge server the
   way a deployment does, so a pulled checkout and a restarted service run the

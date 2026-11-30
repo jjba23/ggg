@@ -340,3 +340,9 @@
 
 - ~README.org~ and ~resources/help.txt~ document the server, its parameters, the
   builder and the =--serve=, =--port= and =--host= flags.
+* 2.4.2 (2026-11-30)
+
+** Changed
+
+- The release logic is one ritual, the same in every project: `maak release' writes the copies, the notes, the commit, the tag, the push and the release on the forge.
+
