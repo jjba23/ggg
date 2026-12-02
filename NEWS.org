@@ -3,6 +3,12 @@
 #+email: jjbigorra@gmail.com
 #+options: toc:nil
 
+* 2.4.4 (2026-12-02)
+
+** Changed
+
+- Every asset ~dokgen~ writes is copied beside the chapter, so a published API reference no longer 404s on ~dokgen-index.json~ and ~dokgen-mermaid.js~.
+
 * 2.4.3 (2026-12-02)
 
 ** Changed
