@@ -1,7 +1,7 @@
 ;; ggg: guile glyph generator
 ;;
 ;; Spdx-License-Identifier: MIT
-;; Copyright © Josep Bigorra <jjbigorra@gmail.com>
+;; Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
 
 (define-module (ggg version)
   ;; Deliberately not declarative.  A declarative module lets Guile inline its
@@ -24,7 +24,7 @@
 ;; release' copies it into guix.scm.  A release therefore starts by editing the
 ;; line below, and `maak release' does the rest.
 (define ggg-version
-  "2.4.6")
+  "2.4.7")
 
 (define ggg-homepage
   "https://github.com/jjba23/ggg")
