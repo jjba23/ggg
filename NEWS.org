@@ -3,6 +3,12 @@
 #+email: jjbigorra@gmail.com
 #+options: toc:nil
 
+* 2.4.8 (2026-12-11)
+
+** Changed
+
+- Restore the accented letters the previous release re-encoded as question marks; maak 1.6.11 reads and writes a file as UTF-8, so the next release keeps them.
+
 * 2.4.7 (2026-12-11)
 
 ** Changed
