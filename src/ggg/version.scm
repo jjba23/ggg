@@ -1,7 +1,7 @@
 ;; ggg: guile glyph generator
 ;;
 ;; Spdx-License-Identifier: MIT
-;; Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
+;; Copyright © Josep Bigorra <jjbigorra@gmail.com>
 
 (define-module (ggg version)
   ;; Deliberately not declarative.  A declarative module lets Guile inline its
