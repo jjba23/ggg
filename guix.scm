@@ -1,7 +1,7 @@
 ;; ggg: guile glyph generator
 ;;
 ;; Spdx-License-Identifier: MIT
-;; Copyright © Josep Bigorra <jjbigorra@gmail.com>
+;; Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
 
 (use-modules (guix gexp)
              (guix packages)
@@ -25,7 +25,7 @@
 (define-public ggg
   (package
     (name "ggg")
-    (version "2.4.8")
+    (version "2.5.0")
     (source
      (local-file %source-dir
                  #:recursive? #t

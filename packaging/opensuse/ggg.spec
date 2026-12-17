@@ -21,7 +21,7 @@
 %global debug_package %{nil}
 
 Name:           ggg
-Version:        2.4.8
+Version:        2.5.0
 Release:        0
 Summary:        SVG badge and glyph generator written in Guile Scheme
 License:        MIT
@@ -104,6 +104,8 @@ guile -L ./src ./test/ggg-tests.scm
 %{_datadir}/ggg/resources/logos
 
 %changelog
+* Thu Dec 17 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.5.0
+- ggg ships as a self-contained container image: `Containerfile` byte-compiles the Scheme modules into the image's own Guile and installs the launcher, the help text and the logo library beside it on Alpine Linux -- ImageMagick, librsvg and DejaVu Sans included, so `-c`/`--convert` writes PNGs with their text -- and neither the build nor a run needs a Guix store. `maak container-build` and `maak container-push` build `localhost/ggg:<version>` and publish it, and `.github/workflows/container.yml` builds the image on every push to `trunk` and publishes each `v*` tag to GitHub Packages as `ghcr.io/jjba23/ggg:<version>` and `latest`, replacing the DockerHub image the `guix pack` task made.
 * Fri Dec 11 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.8
 - Restore the accented letters the previous release re-encoded as question marks; maak 1.6.11 reads and writes a file as UTF-8, so the next release keeps them.
 * Fri Dec 11 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.7

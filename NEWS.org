@@ -3,6 +3,12 @@
 #+email: jjbigorra@gmail.com
 #+options: toc:nil
 
+* 2.5.0 (2026-12-17)
+
+** Changed
+
+- ggg ships as a self-contained container image: `Containerfile` byte-compiles the Scheme modules into the image's own Guile and installs the launcher, the help text and the logo library beside it on Alpine Linux -- ImageMagick, librsvg and DejaVu Sans included, so `-c`/`--convert` writes PNGs with their text -- and neither the build nor a run needs a Guix store. `maak container-build` and `maak container-push` build `localhost/ggg:<version>` and publish it, and `.github/workflows/container.yml` builds the image on every push to `trunk` and publishes each `v*` tag to GitHub Packages as `ghcr.io/jjba23/ggg:<version>` and `latest`, replacing the DockerHub image the `guix pack` task made.
+
 * 2.4.8 (2026-12-11)
 
 ** Changed
