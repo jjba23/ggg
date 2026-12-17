@@ -437,6 +437,8 @@ Useful helpers while working on glyphs:
 - ~maak test~ (or ~guile -L ./src ./test/ggg-tests.scm~) :: run the test suite, which covers color resolution, the logo library, glyph validation and the gallery.
 - ~maak docs~ :: build the API reference in ~doc/api-dist~ with ~dokgen~, then render it with ~texi2any~.
 - ~maak diagrams~ :: render every mermaid source under ~resources/diagrams~ to the SVG beside it.
+- ~maak container-build~ :: build the container image from ~Containerfile~ as ~localhost/ggg:<version>~ and ~:latest~.
+- ~maak container-push~ :: tag the built image and push it to GitHub Packages (~ghcr.io/jjba23/ggg~).
 - ~maak release~ :: sync, commit and tag a release (see below).
 
 ** Releasing
@@ -486,19 +488,42 @@ ggg --file ./glyphs/jjba23.scm --destination ./dist
 
 ** On Podman/Docker
 
-ggg is also available as a Docker container, from DockerHub (also compatible with Podman).
-
-https://hub.docker.com/repository/docker/jjba23/ggg/general
-
-You can also build images of ggg yourself, using ~guix pack~. See the ~maak.scm~ file for more.
-To load these tarball images, you can do ~podman load < my.tar.gz~
-
-You can run ggg from the container, and bind your local filesystem to give access, for example:
+ggg is also a self-contained container image, published to GitHub Packages on
+every release -- Podman or Docker is enough to run it, no Guix store involved:
 
 #+begin_src shell
- docker container run -v /home/joe:/home/joe \
-     docker.io/jjba23/ggg:latest ggg --file /home/joe/glyphs.scm --destination ./dist
+podman pull ghcr.io/jjba23/ggg:latest
 #+end_src
+
+The image is built from ~Containerfile~, which byte-compiles the Scheme modules
+into the image's own Guile and installs the launcher, the help text and the logo
+library beside it, on Alpine Linux.  ~maak container-build~ builds it as
+~localhost/ggg:<version>~ and ~localhost/ggg:latest~, ~maak container-push~
+publishes it, and ~.github/workflows/container.yml~ builds it on every push to
+=trunk= and publishes a =v*= tag to ~ghcr.io/jjba23/ggg~ as the version and
+~latest~.  ~.dockerignore~ keeps the build context to what the image reads.
+
+The entry point is ~ggg~ itself, so the arguments after the image name are
+ggg's own, and a run sees the directory it is started in, where a glyph file and
+its destination are mounted:
+
+#+begin_src shell
+podman run --rm -v "$PWD:/work" -w /work ghcr.io/jjba23/ggg:latest \
+    --file ./glyphs/jjba23.scm --destination ./dist
+#+end_src
+
+The badge server runs from the same image; its default address is the
+container's loopback, so a published port needs ~--host 0.0.0.0~ as well:
+
+#+begin_src shell
+podman run --rm -p 8080:8080 ghcr.io/jjba23/ggg:latest \
+    --serve --host 0.0.0.0 --port 8080
+#+end_src
+
+ImageMagick and a font are in the image, so ~-c~ / ~--convert~ writes the PNG
+beside each SVG there; Inkscape, the renderer ggg falls back to when ImageMagick
+cannot read SVG, is not -- see [[*Help][Help]] for the same fallback outside a
+container.
 
 ** On Nix
 

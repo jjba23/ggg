@@ -1,0 +1,43 @@
+# What the image's build context leaves out.  The checkout that lands in /work
+# is what a run reads a glyph file and its destination from: `ggg' itself is
+# the Scheme modules under `src/ggg', the launcher under `scripts', and the
+# resources it resolves beside its prefix -- the help text, the logo and the
+# logo library.  What is not that is a developer's or a release's.
+
+.git
+.gitignore
+.dockerignore
+.github
+.envrc
+
+# Build products and development trees.
+dist
+doc
+test
+shots
+reports
+badges
+*.log
+
+# The manual, the notes, the packaging and the tooling that reads the checkout
+# rather than ships in the image.
+README.org
+README.html
+NEWS.org
+CREDITS.org
+VISION.md
+AGENTS.md
+AI_POLICY.md
+LICENSE
+glyphs
+packaging
+resources/diagrams
+Containerfile
+compose.yaml
+channels.scm
+guix.scm
+manifest.scm
+default.nix
+flake.nix
+flake.lock
+maak.scm

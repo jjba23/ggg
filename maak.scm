@@ -4,11 +4,11 @@
 ;; Copyright © Josep Bigorra <jjbigorra@gmail.com>
 
 (define-module (maak)
-  #:export (agents default deploy dev dev-run diagrams docs fetch-skill fmt 
-            gallery help hot-reload hr package-docker production-server 
-            push-docker-latest push-docker-tag read-version repl run 
-            run-convert run-stdin run-stdin-stdout run-stdout showcase slurp 
-            test write-gallery version version-check sync-version release)
+  #:export (agents container-build container-push default deploy dev dev-run
+            diagrams docs fetch-skill fmt gallery help hot-reload hr
+            production-server read-version repl run run-convert run-stdin
+            run-stdin-stdout run-stdout showcase slurp test write-gallery
+            version version-check sync-version release)
   #:use-module (maak maak)
   #:use-module ((ice-9 rdelim) #:select (read-line))
   ;; The git and container helpers are imported under prefixes because this file
@@ -346,31 +346,61 @@ doc/api-dist and the three are copied beside it afterwards."
       #:expand? #t)
   (delete-file-recursively "doc"))
 
-(define (package-docker)
-  "Build the Docker image for GGG."
-  (guix-pack '()
-             #:format "docker"
-             #:image-tag "ggg"
-             #:symlinks '("/bin=bin")
-             #:extra-packages '("bash" "coreutils" "util-linux-with-udev"
-                                "guile" "imagemagick")
-             #:verbose? #t))
+;; ====== The container image ======
+;;
+;; ggg as a self-contained Podman (or Docker) image: the Containerfile at the
+;; root byte-compiles the Scheme modules into the image's own Guile and installs
+;; the launcher and the resources it resolves beside it, on Alpine Linux.
+;; Nothing in it comes from a Guix store, so neither the build nor a run needs
+;; Guix.
 
-(define (push-docker-latest)
-  "Push the latest locally generated Docker image to Dockerhub."
-  (ct:container (list "push"
-                      (~ "localhost/~a:latest" project-name)
-                      (~ "docker.io/jjba23/~a:latest" project-name))
-                #:verbose? #t))
+;; Where `maak container-push' publishes.  GitHub Packages takes
+;; `ghcr.io/<owner>/<project>', and `.github/workflows/container.yml' publishes
+;; a release there; the container engine has to be logged in to push.
+(define container-registry
+  "ghcr.io/jjba23/ggg")
 
-(define (push-docker-tag)
-  "Push the locally generated Docker image to Dockerhub."
-  (git:git-fetch "--all")
-  (let ((latest-tag (git:git-describe-tag)))
-    (ct:container (list "push"
-                        (~ "localhost/~a:latest" project-name)
-                        (~ "docker.io/jjba23/~a:~a" project-name latest-tag))
-                  #:verbose? #t)))
+;; The image as a local build names it: what `podman run' and a checkout's own
+;; runs use, and no registry has to answer for it.
+(define container-local-image
+  "localhost/ggg")
+
+(define (container-build)
+  "Build ggg's container image from the Containerfile in this checkout.
+
+The image is tagged `localhost/ggg:<version>' and `localhost/ggg:latest',
+where the version is the release this checkout would be released as
+(`maak version').  The short revision of HEAD goes in as `GGG_COMMIT', which
+is what the badge builder's footer names the build with.  A container engine
+(Podman or Docker) builds it, and nothing else has to be installed."
+  (let ((version (read-version)))
+    (log-info "Building ~a:~a." container-local-image version)
+    (ct:container-build "."
+                        #:file "Containerfile"
+                        #:tag (~ "~a:~a" container-local-image version)
+                        #:build-args
+                        (list (~ "VERSION=~a" version)
+                              (~ "GGG_COMMIT=~a"
+                                 (string-trim-both
+                                  (git:git-output (list "rev-parse"
+                                                        "--short" "HEAD")))))
+                        #:verbose? #t)
+    (ct:container-tag (~ "~a:~a" container-local-image version)
+                      (~ "~a:latest" container-local-image))))
+
+(define* (container-push #:key (registry container-registry))
+  "Publish the built image to REGISTRY, as the version and `latest'.
+
+REGISTRY defaults to `ghcr.io/jjba23/ggg' (GitHub Packages).  The container
+engine has to be logged in there already, as the account the namespace
+belongs to (`podman login ghcr.io')."
+  (let ((version (read-version)))
+    (for-each (lambda (tag)
+                (let ((target (~ "~a:~a" registry tag)))
+                  (ct:container-tag (~ "~a:~a" container-local-image version)
+                                    target)
+                  (ct:container-push target)))
+              (list version "latest"))))
 
 (define (dev-run)
   (time-machine-manifest-shell
